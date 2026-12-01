@@ -29,3 +29,4 @@ Scegli la dispensa italiana, la versione inglese o la trascrizione grezza. Più 
 | [23/11/2026](./2026-11-23/) | Batch Learning e Deep Reinforcement Learning: Introduzione alle Deep Q-Network (DQN) | [Italiano](./2026-11-23/schema.md) | [English](./2026-11-23/schema.en.md) | [Trascrizione](./2026-11-23/trascrizione.txt) |
 | [24/11/2026](./2026-11-24/) | Introduzione ai Metodi Policy Gradient | [Italiano](./2026-11-24/schema.md) | [English](./2026-11-24/schema.en.md) | [Trascrizione](./2026-11-24/trascrizione.txt) |
 | [30/11/2026](./2026-11-30/) | Metodi Actor-Critic e Richiami sul Policy Gradient | [Italiano](./2026-11-30/schema.md) | [English](./2026-11-30/schema.en.md) | [Trascrizione](./2026-11-30/trascrizione.txt) |
+| [01/12/2026](./2026-12-01/) | Lezione RL: Introduzione al State of the Art e PPO (Proximal Policy Optimization) | [Italiano](./2026-12-01/schema.md) | Non ancora disponibile / Pending | [Trascrizione](./2026-12-01/trascrizione.txt) |
