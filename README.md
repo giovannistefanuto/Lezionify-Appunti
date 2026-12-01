@@ -14,7 +14,7 @@ Puoi leggere i file Markdown direttamente su GitHub, senza installare nulla e se
 
 | Corso | Lezioni |
 |---|---|
-| [Game Theory](./Game%20Theory/) | 19 |
+| [Game Theory](./Game%20Theory/) | 20 |
 | [Intelligent Robotics](./Intelligent%20Robotics/) | 22 |
 | [RC](./RC/) | 9 |
 | [Reinforcement Learning](./Reinforcement%20Learning/) | 19 |
