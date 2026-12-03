@@ -37,9 +37,9 @@ flowchart TD
     N["Natura"] -->|P = 2/3| N_Normale["Giocatore 2: Normale"]
     N -->|1-P = 1/3| N_Pazzo["Giocatore 2: Pazzo"]
     
-    P1["Giocatore 1"] -->|Entra (E)| SubN["Subgame Normale"]
-    P1 -->|Entra (E)| SubP["Subgame Pazzo"]
-    P1 -->|Fuori (O)| Out["Payoff: (0, 2)"]
+    P1["Giocatore 1"] -->|"Entra (E)"| SubN["Subgame Normale"]
+    P1 -->|"Entra (E)"| SubP["Subgame Pazzo"]
+    P1 -->|"Fuori (O)"| Out["Payoff: (0, 2)"]
 
     style N fill:#f9f,stroke:#333,stroke-width:2px
     style P1 fill:#bbf,stroke:#333,stroke-width:2px
