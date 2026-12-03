@@ -34,15 +34,11 @@ Modelliamo l'incertezza assegnando una probabilità priorale $P$ al fatto che il
 
 ```mermaid
 flowchart TD
-    N["Natura"] -->|P = 2/3| N_Normale["Giocatore 2: Normale"]
-    N -->|1-P = 1/3| N_Pazzo["Giocatore 2: Pazzo"]
-    
-    P1["Giocatore 1"] -->|"Entra (E)"| SubN["Subgame Normale"]
-    P1 -->|"Entra (E)"| SubP["Subgame Pazzo"]
-    P1 -->|"Fuori (O)"| Out["Payoff: (0, 2)"]
-
-    style N fill:#f9f,stroke:#333,stroke-width:2px
-    style P1 fill:#bbf,stroke:#333,stroke-width:2px
+    N["Natura sceglie il tipo del giocatore 2"] -->|"Normale con probabilità P; pazzo con probabilità 1-P"| P1["Giocatore 1: non osserva il tipo"]
+    P1 -->|"Resta fuori (O)"| Out["Payoff: (0, 2)"]
+    P1 -->|"Entra (E)"| P2["Giocatore 2: conosce il proprio tipo"]
+    P2 -->|"Tipo normale"| A["Preferisce accettare (A)"]
+    P2 -->|"Tipo pazzo"| F["Preferisce combattere (F)"]
 ```
 
 Trasformando il gioco in forma normale (tramite il calcolo dei valori attesi basati sulle probabilità dei tipi), troviamo gli equilibri di Nash. Anche in questo contesto, l'SPE ci aiuta a scartare le strategie basate su minacce non credibili (come il Giocatore 2 che minaccia di combattere anche quando è normale). In questo primo scenario, l'approccio basato sui sotto-giochi funziona ancora abbastanza bene, spesso etichettato come un **screening game** (un gioco in cui si cerca di "filtrare" o scoprire il tipo dell'avversario prima che sia troppo tardi, analogamente alla celebre scena del *Mago di Oz*).
@@ -55,12 +51,12 @@ Le cose si complicano ulteriormente se a possedere tipi multipli non è il Gioca
 
 Immaginiamo che il Giocatore 1 possa essere di tipo **competitivo** o di tipo **debole**. Il Giocatore 2 (l'incumbent, ovvero l'azienda già sul mercato) osserva la mossa ma non sa con certezza se l'entrante sia forte o debole.
 
-Se proviamo ad applicare il concetto di SPE a questa struttura, incontriamo un ostacolo strutturale insormontabile: **la definizione stessa di sotto-gioco viene meno**.
+Se proviamo ad applicare il concetto di SPE a questa struttura, incontriamo un ostacolo strutturale insormontabile: **non possiamo isolare sotto-giochi propri che tagliano gli insiemi di informazione**.
 
 * **Perché l'SPE fallisce?** 
-  Per definire un sotto-gioco rigoroso, questo deve iniziare in un singolo nodo che non taglia insiemi di informazione (information sets). Nei giochi bayesiani dinamici, le azioni si dipanano spesso da nodi racchiusi in insiemi di informazione causati dall'incertezza del giocatore che riceve la mossa. 
+  Un sotto-gioco deve iniziare in un nodo appartenente a un insieme di informazione singleton e contenere tutti i suoi successori senza tagliare alcun insieme di informazione (information set). Nei giochi bayesiani dinamici, le azioni si dipanano spesso da nodi racchiusi in insiemi di informazione causati dall'incertezza del giocatore che riceve la mossa. 
   
-  Di conseguenza, l'unico sotto-gioco valido dell'intero albero finisce per essere **l'intero gioco stesso**. 
+  In questo specifico esempio, l'unico sotto-gioco valido è **l'intero gioco stesso**; non è una proprietà di tutti i giochi bayesiani dinamici. 
 
 Se l'unico sotto-gioco è l'intero albero, ogni **Subgame Perfect Equilibrium coincide semplicemente con un equilibrio di Nash**. 
 
@@ -85,7 +81,7 @@ Di conseguenza, abbiamo bisogno di strumenti concettuali più potenti (come i *P
 ### Il Perfetto Equilibrio Bayesiano (PBE) e i Sistemi di Credenze
 
 #### Dalla Razionalità Sequenziale ai Giochi Bayesiani
-Quando analizziamo alberi decisionali complessi, ci imbattiamo spesso in scelte apparentemente irrazionali (come la mossa $F$, considerata debole o "stupida" in certi rami). Per dimostrare rigorosamente perché una determinata azione non dovrebbe mai essere compiuta, non possiamo semplicemente ignorare parti dell'albero di gioco assumendo che "forse non siamo lì". Dobbiamo trovarci *necessariamente* in qualche punto dell'albero con una certa probabilità non nulla.
+Quando analizziamo alberi decisionali complessi, ci imbattiamo spesso in scelte apparentemente irrazionali (come la mossa $F$, considerata debole o "stupida" in certi rami). Per dimostrare rigorosamente perché una determinata azione non dovrebbe mai essere compiuta, non possiamo semplicemente ignorare parti dell'albero di gioco assumendo che "forse non siamo lì". In ciascun insieme di informazione dobbiamo assegnare una distribuzione di probabilità ai suoi nodi: alcuni possono avere probabilità zero, ma la somma deve essere uno.
 
 Questo ci porta a definire formalmente il concetto di **Perfetto Equilibrio Bayesiano (Perfect Bayesian Equilibrium - PBE)**, che estende il tradizionale equilibrio di Nash introducendo un elemento fondamentale: un **sistema di credenze (system of belief)**.
 
@@ -93,7 +89,10 @@ Questo ci porta a definire formalmente il concetto di **Perfetto Equilibrio Baye
 Un sistema di credenze (solitamente denotato con la lettera greca $\mu$) rappresenta la probabilità di trovarsi in uno specifico nodo decisionale all'interno di un insieme di informazioni non singleton (cioè quando un giocatore non sa esattamente in quale nodo si trovi tra più opzioni possibili).
 
 - **Validità della distribuzione:** Le probabilità assegnate ai nodi di un Information Set devono sommare a 1. Ad esempio, se abbiamo due nodi $X_1$ e $X_2$ in uno stesso insieme d'informazione:
-  $$\mu(X_1) + \mu(X_2) = 1$$
+  $$
+  \mu(X_1) + \mu(X_2) = 1
+  $$
+
   Spesso, per comodità, poniamo $\mu(X_1) = \mu$ e $\mu(X_2) = 1 - \mu$.
 - **Percorsi di equilibrio (On/Off Equilibrium Path):**
   - Un nodo si dice **sull'equilibrio di gioco (on the equilibrium path)** se può essere raggiunto con probabilità maggiore di zero ($P > 0$). In questi nodi, le credenze *devono* essere aggiornate rigorosamente tramite la **regola di Bayes (Bayes' rule)**, giustificando il nome di *giochi bayesiani (Bayesian games)*.
@@ -103,10 +102,14 @@ Un sistema di credenze (solitamente denotato con la lettera greca $\mu$) rappres
 Consideriamo un gioco in cui un'impresa entrante può essere *forte* o *debole*. Sia $Q_C$ la probabilità che un'impresa competitiva decida di entrare e $Q_W$ la probabilità che un'impresa debole faccia lo stesso. 
 
 La credenza di trovarsi nel nodo $X_1$ (dopo aver osservato una determinata mossa) si calcola tramite la regola di Bayes:
-$$\mu(X_1) = \frac{P \cdot Q_C}{P \cdot Q_C + (1 - P) \cdot Q_W}$$
-dove $P$ è la probabilità a priori (prior) del tipo di giocatore. 
 
-*Nota:* Se dal calcolo bayesiano si ottiene una forma indeterminata del tipo $0/0$ (perché le azioni associate hanno probabilità zero), i valori di credenza risultano formalmente arbitrari, ma qualsiasi scelta coerente dimostrerà comunque la sub-ottimalità di determinate mosse (come la scelta di $F$).
+$$
+\mu(X_1) = \frac{P \cdot Q_C}{P \cdot Q_C + (1 - P) \cdot Q_W}
+$$
+
+dove $P$ è la probabilità a priori del tipo competitivo e $X_1$ è il nodo competitivo dopo l'entrata. La formula segue da queste definizioni e dalla regola di Bayes; la lettura letterale della formula nella trascrizione è incerta. 
+
+*Nota:* Se l'evento condizionante ha probabilità zero, Bayes produce $0/0$ e non determina le credenze in quell'insieme fuori sentiero. Le credenze devono comunque essere distribuzioni valide e le azioni devono essere risposte ottime date quelle credenze. Non tutte le credenze rendono automaticamente subottimale la stessa azione.
 
 ---
 
@@ -115,7 +118,7 @@ dove $P$ è la probabilità a priori (prior) del tipo di giocatore.
 Il professore offre una utile metafora per capire quale strumento analitico utilizzare nei giochi, paragonandolo a un'operazione matematica (es. sommare numeri interi vs numeri reali):
 
 1. **Giochi Statici con Informazione Completa:** È sufficiente utilizzare il classico **Equilibrio di Nash (Nash Equilibrium)**. Concetti più complessi come il *Subgame Perfect Equilibrium* o il *PBE* collassano e restituiscono lo stesso identico risultato.
-2. **Giochi Dinamici con Informazione Perfetta/Imperfetta:** È necessario usare il **Subgame Perfect Equilibrium (SPE)** per evitare la presenza di *minacce non credibili (non-credible threats)*.
+2. **Giochi Dinamici:** Lo **Subgame Perfect Equilibrium (SPE)** impone un equilibrio in ogni sotto-gioco. Con informazione perfetta elimina le minacce non credibili; con insiemi di informazione non singleton può non bastare, come nell'esempio discusso.
 3. **Giochi di Screening e Segnalazione (Signaling Games):** Quando entra in gioco l'asimmetria informativa sui "tipi" dei giocatori (es. concorrente forte vs debole), l'uso dei **Sistemi di Credenze** e del **PBE** diventa lo strumento essenziale per risolvere l'interazione.
 
 ---
@@ -129,7 +132,7 @@ Un signaling game coinvolge tipicamente due giocatori (più la "Natura"):
 1. **Il Giocatore 1 ha un "tipo" (type)** privato (es. forte, debole, malevolo, ecc.).
 2. **La Natura** muove per prima, scegliendo il tipo del Giocatore 1 secondo una certa probabilità a priori (prior) $v$ e $1 - v$.
 3. **Il Giocatore 1** osserva il proprio tipo ed esegue una mossa. Questa mossa funge da **segnale (signal)** per il secondo giocatore.
-4. **Il Giocatore 2** (che non ha un tipo noto e non conosce il tipo esatto del Giocatore 1) osserva il segnale, aggiorna le proprie credenze (passando dal *prior* a un valore posteriore) e compie la sua mossa.
+4. **Il Giocatore 2** (che nel modello considerato non ha un tipo privato e non conosce il tipo esatto del Giocatore 1) osserva il segnale, aggiorna le proprie credenze (passando dal *prior* a un valore posteriore) e compie la sua mossa.
 
 ```mermaid
 flowchart TD
@@ -193,7 +196,7 @@ A causa della struttura del gioco di segnalazione, ciascun giocatore possiede qu
 * **Le 4 strategie di Ann** (che deve specificare un'azione per ciascuno dei suoi due tipi): ad esempio, la strategia $ST$ significa *"rimani silenziosa se sei gelosa, insulta Zoe se sei tranquilla"*.
 * **Le 4 strategie di Brian** (che deve reagire a entrambe le possibili mosse di Ann, $S$ o $T$): ad esempio, la strategia $CD$ significa *"accetta se Ann sta silenziosa, declina se Ann insulta Zoe"*.
 
-Costruendo la matrice in forma normale, calcoliamo i payoff medi ponderati sulle probabilità dei tipi. La risoluzione standard passa attraverso l'identificazione di tutti i **1. Equilibri di Nash** e, successivamente, la verifica dei **2. Sistemi di Credenze (beliefs)** per determinare quali di essi costituiscono un *Equilibrio Paziente Bayesiano (Perfect Bayesian Equilibrium, PBE)*.
+Costruendo la matrice in forma normale, calcoliamo i payoff medi ponderati sulle probabilità dei tipi. La risoluzione standard passa attraverso l'identificazione di tutti i **1. Equilibri di Nash** e, successivamente, la verifica dei **2. Sistemi di Credenze (beliefs)** per determinare quali di essi costituiscono un *Equilibrio Bayesiano Perfetto (Perfect Bayesian Equilibrium, PBE)*.
 
 ---
 
@@ -210,36 +213,77 @@ Nel caso in studio emergono ben **cinque equilibri di Nash** (tre in strategie p
 * **Interpretazione:** È l'equilibrio di una "buona coppia" in cui Ann non dice nulla e Brian capisce al volo che è meglio evitare Zoe.
 * **Sistema di Credenze:** 
   * Poiché il segnale $S$ viene sempre emesso da entrambi i tipi, la credenza dopo aver osservato $S$ coincide semplicemente con la probabilità a priori:
-    $$\mu_S = 0.8$$
+    $$
+    \mu_S = 0.8
+    $$
+
   * Il segnale $T$ non viene mai osservato lungo il percorso di equilibrio (sentiero fuori equilibrio, *off-the-path*). Tuttavia, dobbiamo assegnare un valore a $\mu_T$ per garantire la razionalità di Brian anche in circostanze che non si verificano. Affinché Brian trovi ottimale giocare $D$ anche a fronte di $T$, la sua percezione del pericolo deve essere sufficientemente alta. Matematicamente, imponendo che il payoff di $D$ (pari a $0$) sia preferito al payoff atteso di $C$, si ricava la condizione:
-    $$\mu_T \ge 0.4$$
+    $$
+    \mu_T \ge 0.4
+    $$
 
 #### 2. Secondo Equilibrio di Nash (Strategie Pure: $SS, DC$)
 * **Profilo:** Ann gioca $SS$ e Brian gioca $DC$ (declina se $S$, accetta se $T$).
 * **Sistema di Credenze:** È il caso duale del precedente. Poiché $T$ non viene mai giocato, Brian può azzardare l'idea che Ann non sia così gelosa se dovesse mai dire $T$. Sotto l'ipotesi opposta, ovvero per credenze basse:
-    $$\mu_T < 0.4$$
+    $$
+    \mu_T \leq 0.4
+    $$
+
+  La disuguaglianza stretta $\mu_T < 0.4$ citata nella lezione rende $C$ strettamente preferibile; a $\mu_T = 0.4$, Brian è indifferente tra $C$ e $D$, quindi anche $C$ è una risposta ottima.
   Brian sceglie di rischiare e andare a prendere il caffè, fortunato poiché non subirà conseguenze negative dato che $T$ non viene effettivamente mai scelto da Ann.
 
 #### 3. Terzo Equilibrio di Nash (Strategie Pure: $TT, CD$)
 * **Profilo:** Ann gioca sempre $T$ (entrambi i tipi insultano Zoe) e Brian gioca $CD$ (accetta se $S$, declina se $T$).
 * **Sistema di Credenze:** In questo caso di agglomerazione (pooling) sul segnale $T$, la credenza a seguito di $T$ è data dal prior:
-  $$\mu_T = 0.8$$
-  Mentre la credenza sul segnale silenzioso $S$ (che non avviene mai) deve sostenere la scelta di Brian di giocare $C$.
+  $$
+  \mu_T = 0.8
+  $$
+
+  La credenza dopo il segnale silenzioso $S$ (che non viene osservato) deve sostenere la scelta di Brian di giocare $C$: con i payoff discussi, $\mu_S \leq 0.4$.
 
 #### 4. Quarto Equilibrio di Nash (Strategia Mista)
-Esiste un equilibrio in cui Ann si aggrega su $T$ e Brian mescola tra le strategie $CD$ e $DD$ con probabilità $1/2$. 
+Esiste un equilibrio in cui Ann gioca $TT$ e Brian mescola tra $CD$ e $DD$, nell'esempio con probabilità $1/2$ ciascuna. Poniamo $q = \Pr(CD)$: Brian accetta dopo $S$ con probabilità $q$ e declina sempre dopo $T$. 
 * Per sostenere questo comportamento, la credenza fuori equilibrio sul silenzio deve essere esattamente:
-  $$\mu_S = 0.4$$
-* In realtà, estendendo l'analisi, esiste un continuum di equilibri (infiniti PBE) in cui la miscelazione di Brian rispetta determinate soglie di probabilità (es. $q \ge 0.5$).
+  $$
+  \mu_S = 0.4
+  $$
 
-#### 5. Quinto Equilibrio di Nash (Strategie Miste Complete — "La Battaglia dei Sessi")
+* Occorre anche che Ann non abbia incentivo a deviare. La famiglia discussa richiede $q \geq 1/2$; una miscela non degenere ha quindi $1/2 \leq q < 1$. Per $q=1$ si ritrova il profilo puro $TT,CD$. Sul sentiero, $\mu_T=0.8$.
+
+#### 5. Quinto Equilibrio di Nash (Entrambi i Giocatori in Strategie Miste)
 Questo è l'equilibrio più ricco e descrittivo, in cui **entrambi i giocatori adottano strategie miste**:
-* **Ann** mescola tra la strategia costante $SS$ e la strategia di separazione parziale $TS$ (il tipo tranquillo sceglie sempre $S$, mentre il tipo geloso a volte sceglie $T$ per farsi capire dal "semplice" Brian).
+* **Ann** mescola tra la strategia costante $SS$ e la strategia $TS$ (il tipo tranquillo sceglie sempre $S$, mentre il tipo geloso a volte sceglie $T$ per farsi capire dal "semplice" Brian).
 * **Brian** mescola tra $CD$ e $DD$: quando Ann insulta Zoe, Brian riceve chiaramente il messaggio e non esce; quando Ann sta zitta, Brian a volte tenta la sorte con Zoe.
 
-**Calcolo delle Credenze tramite la Regola di Bayes ($Bayes' Rule$):**
+**Calcolo delle credenze tramite la regola di Bayes (Bayes' rule):**
 1. Osservando il segnale $T$, la deduzione è immediata poiché solo il tipo geloso sceglie $T$:
-   $$\mu_T = 1$$
+   $$
+   \mu_T = 1
+   $$
+
 2. Osservando il segnale $S$, Brian si trova in una situazione analoga alla *Battaglia dei Sessi (Battle of the Sexes)*. Imponendo la condizione di indifferenza per Brian tra il giocare $C$ e $D$, si ricava:
-   $$\mu_S = 0.4$$
-   e la probabilità della miscelazione risulta coerente con i parametri strutturali del gioco. Analogamente, sfruttando l'indifferenza del tipo di Ann, si chiude il cerchio trovando le esatte proporzioni di mescolamento per entrambi i giocatori.
+   $$
+   \mu_S = 0.4
+   $$
+
+   Ponendo $r=\Pr(S\mid J)$, dove $J$ indica il tipo geloso, il tipo tranquillo sceglie sempre $S$. Pertanto:
+
+   $$
+   \mu_S=\frac{0.8r}{0.8r+0.2}=0.4
+   \quad\Longrightarrow\quad r=\frac{1}{6}.
+   $$
+
+   Ann mescola quindi $SS$ con probabilità $1/6$ e $TS$ con probabilità $5/6$. La trascrizione riporta per Brian $CD$ con probabilità $2/9$ e $DD$ con probabilità $7/9$, ottenute imponendo anche l'indifferenza di Ann. Non basta verificare l'indifferenza di un solo giocatore. Il segnale $T$ rivela il tipo geloso, mentre $S$ non rivela perfettamente il tipo: il comportamento è semi-separante, non completamente misto su tutte le quattro strategie.
+
+---
+
+> [!NOTE]
+> ### Note per l'Esame e Avvisi del Docente
+> - **Pre-esame del 21 dicembre:** è un'opzione aggiuntiva e non sostituisce la sessione ordinaria di febbraio.
+> - **Progetto obbligatorio e voto:** chi sostiene il pre-esame deve comunque consegnare il progetto; il voto viene registrato dopo la consegna prevista entro fine gennaio. Anche chi sceglie febbraio deve consegnare il progetto; in quel caso il voto d'esame tiene già conto del progetto.
+> - **Iscrizione al progetto:** chi non si è iscritto deve scrivere a Emanuele, comunicando titolo o idea e componenti del gruppo. Il docente ammette un piccolo margine sulla scadenza, ma chiede progetti sufficientemente differenziati e non copie identiche.
+> - **Prossime lezioni:** la lezione online del lunedì successivo è asincrona, tramite video registrato, senza collegamento Zoom in diretta. La lezione di esercizi di lunedì 14 può essere seguita in presenza, nell'aula dell'altro canale alle 16:30; saranno disponibili anche materiali registrati per gli esercizi.
+> - **Materiale per il ripasso:** slide e video sono resi disponibili per recuperare gli argomenti; alcuni video precedenti possono contenere parti non più svolte. Il docente rinvia ai materiali anche l'esempio classico della laurea magistrale come segnale.
+> - **Seminario:** il docente annuncia un seminario del professor Marrioro per venerdì 2 dicembre alle 8:30. È la data pronunciata nella registrazione, non una verifica del calendario corrente.
+> - **PBE all'esame:** indicare un equilibrio di Nash non basta: bisogna specificare e verificare anche il sistema di credenze e la razionalità sequenziale.
+> - **Equilibrio misto avanzato:** il docente dice esplicitamente di non aspettarsi che il caso complesso venga risolto interamente a mano durante l'esame. Occorre però capire il passaggio alla matrice, l'uso di Bayes e l'indifferenza di entrambi i giocatori.
