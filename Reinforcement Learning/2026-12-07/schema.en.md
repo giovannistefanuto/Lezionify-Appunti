@@ -377,11 +377,11 @@ The information and gradient update flow can be diagrammed as follows:
 
 ```mermaid
 flowchart LR
-    S["State $s$"] --> A["Actor $\\mu_\\theta(s)$"]
-    A -->|"Action $a = \\mu_\\theta(s)$"| C["Critic $Q(s, a)$"]
+    S["State $s$"] --> A["Actor $\mu_\theta(s)$"]
+    A -->|"Action $a = \mu_\theta(s)$"| C["Critic $Q(s, a)$"]
     S --> C
-    C -->|"Gradient with respect to action: $\\nabla_a Q(s, a)$"| A
-    A -->|"Update parameters $\\theta$ via $\\nabla_\\theta \\mu_\\theta(s) \\nabla_a Q$"| A
+    C -->|"Gradient with respect to action: $\nabla_a Q(s, a)$"| A
+    A -->|"Update parameters $\theta$ via $\nabla_\theta \mu_\theta(s) \nabla_a Q$"| A
 
     style S fill:#f4f4f9,stroke:#555555,stroke-width:2px
     style A fill:#d9eaf7,stroke:#2b6cb0,stroke-width:2px
