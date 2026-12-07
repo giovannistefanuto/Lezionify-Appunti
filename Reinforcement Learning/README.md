@@ -30,3 +30,4 @@ Scegli la dispensa italiana, la versione inglese o la trascrizione grezza. Più 
 | [24/11/2026](./2026-11-24/) | Introduzione ai Metodi Policy Gradient | [Italiano](./2026-11-24/schema.md) | [English](./2026-11-24/schema.en.md) | [Trascrizione](./2026-11-24/trascrizione.txt) |
 | [30/11/2026](./2026-11-30/) | Metodi Actor-Critic e Richiami sul Policy Gradient | [Italiano](./2026-11-30/schema.md) | [English](./2026-11-30/schema.en.md) | [Trascrizione](./2026-11-30/trascrizione.txt) |
 | [01/12/2026](./2026-12-01/) | Lezione RL: Introduzione al State of the Art e PPO (Proximal Policy Optimization) | [Italiano](./2026-12-01/schema.md) | [English](./2026-12-01/schema.en.md) | [Trascrizione](./2026-12-01/trascrizione.txt) |
+| [07/12/2026](./2026-12-07/) | Apprendimento per Rinforzo Profondo: Spazi di Azione Continui e Architetture Actor-Critic | [Italiano](./2026-12-07/schema.md) | [English](./2026-12-07/schema.en.md) | [Trascrizione](./2026-12-07/trascrizione.txt) |
